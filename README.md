@@ -72,13 +72,16 @@ Android SDK 的本机路径写在不会提交的 `local.properties` 中。
 # Desktop 运行
 ./gradlew :app:desktopApp:run
 
-# 服务端运行
+# 服务端运行（默认端口 3000）
 ./gradlew :server:run
 
 # Gradle 项目测试
 ./gradlew check
 
-# Web 运行
+# Web 运行（默认端口 8080）
+# 注意：先构建 sharedLogic 再安装依赖，否则 npm 会把 sharedLogic 当成
+# registry 包拉取并报 E404（sharedLogic@0.0.0-unspecified is not in this registry）。
+npm run build:shared
 npm install
 npm run start
 ```

@@ -11,6 +11,7 @@ captures/
 .externalNativeBuild/
 .cxx/
 node_modules/
+**/dist/
 xcuserdata/
 *.xcodeproj/*
 !*.xcodeproj/project.pbxproj
