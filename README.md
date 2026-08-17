@@ -6,11 +6,11 @@
 
 - 目标版本：`1.0.0`
 - 版本主题：个人学习闭环 MVP
-- 当前阶段：产品定义
+- 当前阶段：工程初始化
 - 首发范围：Android、服务端、KMP 共享核心
 - 后续平台：iOS、Desktop、鸿蒙、Web 管理后台
 
-当前尚未进入编码阶段。开始搭建工程前，需要完成 `1.0.0` 的业务规则、领域模型、接口边界与技术选型。
+Kotlin Multiplatform 基础工程已经建立。下一步是在保留可运行基线的前提下，确认 `1.0.0` 领域模型、状态转换和接口边界，再逐步替换模板示例代码。
 
 ## 文档入口
 
@@ -28,24 +28,62 @@
 ```text
 letsgo/
 ├── README.md
+├── app/
+│   ├── androidApp/
+│   ├── desktopApp/
+│   ├── iosApp/
+│   ├── sharedLogic/
+│   ├── sharedUI/
+│   └── webApp/
+├── core/
+├── server/
+├── gradle/
 ├── docs/
 │   ├── README.md
 │   ├── overall/
 │   ├── version/
 │   ├── highlight/
 │   └── tech/
-└── <工程代码将在技术选型完成后建立>
+└── settings.gradle.kts
 ```
 
 ## 开发环境
 
-技术栈尚未最终确定，因此暂不锁定 JDK、Gradle、Android SDK、Xcode、数据库和容器版本。选型确定后，本节应提供：
+### 已初始化环境
 
-- 必需软件及准确版本；
-- Android、iOS、Desktop 和服务端的启动命令；
-- 本地数据库与环境变量配置方式；
-- 测试、静态检查和格式化命令；
-- 常见环境问题及解决办法。
+- JDK 21（Gradle Daemon Toolchain）；
+- Gradle 9.1.0 Wrapper；
+- Kotlin 2.4.10；
+- Android compileSdk/targetSdk 36，minSdk 24；
+- Compose Multiplatform 1.11.1；
+- Ktor 3.5.1；
+- iOS 开发需要 Xcode；
+- Web 开发需要 Node.js 与 npm；
+- JS 浏览器测试默认需要 Google Chrome，或者显式配置 `CHROME_BIN`。
+
+Android SDK 的本机路径写在不会提交的 `local.properties` 中。
+
+### 常用命令
+
+```bash
+# Android Debug 构建
+./gradlew :app:androidApp:assembleDebug
+
+# Desktop 运行
+./gradlew :app:desktopApp:run
+
+# 服务端运行
+./gradlew :server:run
+
+# Gradle 项目测试
+./gradlew check
+
+# Web 运行
+npm install
+npm run start
+```
+
+iOS 使用 Xcode 打开 `app/iosApp` 后运行。
 
 选型过程与结果记录在 [1.0.0 技术栈文档](./docs/tech/1.0.0-foundation.md)。
 
@@ -73,4 +111,4 @@ git push
 
 ## 项目状态
 
-现在的首要任务不是创建大量工程模块，而是把 `1.0.0` 需求转化为清晰的领域模型、状态转换和可验收用例。
+基础工程已初始化，但其中仍包含生成器示例代码。当前首要任务是验证各目标端能够构建，再把 `1.0.0` 需求转化为领域模型、状态转换和可验收用例。
