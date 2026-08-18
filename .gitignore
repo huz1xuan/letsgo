@@ -13,6 +13,19 @@ captures/
 node_modules/
 **/dist/
 xcuserdata/
+
+# 鸿蒙端独立构建产物 (app/harmonyos)
+app/harmonyos/**/build/
+app/harmonyos/**/.hvigor/
+app/harmonyos/**/oh_modules/
+app/harmonyos/**/.ohpm/
+app/harmonyos/.gradle/
+# Kuikly NAPI 桥接产物 (由 shared:syncKuiklyOhosApp 生成, 不入库)
+app/harmonyos/ohosApp/entry/libs/
+app/harmonyos/ohosApp/entry/src/main/cpp/libshared_api.h
+# DevEco 自动生成的 clang 配置 (重开项目会再生)
+app/harmonyos/ohosApp/.clangd
+app/harmonyos/ohosApp/.clang-tidy
 *.xcodeproj/*
 !*.xcodeproj/project.pbxproj
 !*.xcodeproj/xcshareddata/

@@ -1,0 +1,39 @@
+{
+  "apiType": "stageMode",
+  // NAPI C++ 支持: 生成 libshared.so 产物后, 在此接入 CMake + napi_init.cpp。
+  // 参考官方: https://kuikly.tds.qq.com/QuickStart/harmony.html
+  "buildOption": {
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "",
+      "cppFlags": ""
+    }
+  },
+  "buildOptionSet": [
+    {
+      "name": "release",
+      "arkOptions": {
+        "obfuscation": {
+          "ruleOptions": {
+            "enable": true,
+            "files": ["./obfuscation-rules.txt"]
+          }
+        }
+      },
+      "nativeLib": { "debugSymbol": { "strip": true } }
+    },
+    {
+      "name": "debug",
+      "arkOptions": {
+        "obfuscation": {
+          "ruleOptions": { "enable": false, "files": [] }
+        }
+      },
+      "nativeLib": { "debugSymbol": { "strip": false } }
+    }
+  ],
+  "targets": [
+    { "name": "default" },
+    { "name": "ohosTest" }
+  ]
+}

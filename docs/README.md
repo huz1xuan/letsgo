@@ -136,6 +136,7 @@ tech/2.1.0-im.md
 
 - [项目总览](./overall/README.md)
 - [版本路线图](./overall/VERSION_PLAN.md)
+- [项目架构总览](./overall/ARCHITECTURE.md)
 
 ### 1.0.0
 

@@ -1,0 +1,20 @@
+[versions]
+# 鸿蒙 Kotlin/Native 定制工具链 (官方 Kotlin 不支持 ohos target)
+# 可用: 2.0.21-KBA-004 / 2.0.21-KBA-010 (KBA-010 支持 Win/Linux/Mac)
+kotlin = "2.0.21-KBA-010"
+ksp = "2.0.21-1.0.27"
+
+[libraries]
+# Kuikly 消费坐标: group = com.tencent.kuikly-open
+# 版本格式: <Kuikly版本>-2.0.21-ohos, 三端必须一致。
+# 当前 Kuikly 最新稳定版 2.21.0 (2026-06-02)。
+# 版本历史: https://kuikly.tds.qq.com/ChangeLog/changelog.html
+kuikly-core = { module = "com.tencent.kuikly-open:core", version = "2.21.0-2.0.21-ohos" }
+kuikly-core-annotations = { module = "com.tencent.kuikly-open:core-annotations", version = "2.21.0-2.0.21-ohos" }
+kuikly-compose = { module = "com.tencent.kuikly-open:compose", version = "2.21.0-2.0.21-ohos" }
+# @Page 等注解处理器 (加了 Kuikly 页面后启用, 见 shared/build.gradle.kts)
+kuikly-core-ksp = { module = "com.tencent.kuikly-open:core-ksp", version = "2.21.0-2.0.21-ohos" }
+
+[plugins]
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

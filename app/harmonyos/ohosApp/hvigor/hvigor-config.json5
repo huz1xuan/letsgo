@@ -1,0 +1,10 @@
+{
+  // DevEco Studio 6.0.1 对应 modelVersion
+  "modelVersion": "6.0.1",
+  "dependencies": {
+    // 可选: Kuikly 编译联动插件 (npm 包, 从 registry.npmjs.org 拉, 见 .npmrc)
+    // 启用后会在鸿蒙编译时自动跑 :shared:linkOhosArm64 并拷贝产物。
+    // 需配合 local.properties 配置 kuikly.projectPath 等 (见 README)。
+    // "kuikly-ohos-compile-plugin": "latest"
+  }
+}
